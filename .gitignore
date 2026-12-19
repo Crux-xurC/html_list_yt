@@ -1,0 +1,4 @@
+# what the tool writes here in use
+/list.jsonl
+/page.html
+__pycache__/

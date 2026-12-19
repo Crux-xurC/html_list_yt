@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "html_list_yt",
+  "targets": {
+    "list": { "name": "リスト作り（html_list_yt）", "cwd": "." },
+    "tube": { "name": "gophertube", "cwd": "." }
+  },
+  "flow": {
+    "steps": [
+      { "step": 1, "target": "list", "msg": "リストを作る：./html_list_yt.py 'https://www.youtube.com/playlist?list=…' -o list.jsonl（100件を超えるもの：末尾まで表示して page.html に保存し、./html_list_yt.py page.html -o list.jsonl）。⊘：リストが読めない → 4", "status": "todo", "next": { "done": 2, "stopped": 4 } },
+      { "step": 2, "target": "list", "msg": "list.jsonl を確かめる。要らない行は消し、順序は行の入れ替えで直す（1行が1本）。⊘：作り直す → 1", "status": "todo", "next": { "done": 3, "stopped": 1 } },
+      { "step": 3, "target": "tube", "msg": "gophertube --list list.jsonl で開き、Watch / Listen / Download を選ぶ。●：次のリスト → 1", "status": "todo", "next": { "done": 1, "stopped": 4 } },
+      { "step": 4, "target": "list", "msg": "動かないとき：実例で切り分ける（gophertube --list examples/neural_networks.jsonl）。それが開けば、ページの側（非公開、YouTube の形の変更）", "status": "todo", "next": { "done": 1 } }
+    ]
+  },
+  "watch": {
+    "applications": [],
+    "mirrors": [
+      { "name": "list", "source": "videos", "path": "list.jsonl", "format": "jsonl" },
+      { "name": "example", "source": "videos", "path": "examples/neural_networks.jsonl", "format": "jsonl" }
+    ]
+  }
+}
