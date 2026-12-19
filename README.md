@@ -36,3 +36,7 @@ in `~/.config/witness/applications.json`, or open it directly:
 ```sh
 witness tui work_html_list_yt.json
 ```
+
+## License
+
+[MIT](LICENSE)
